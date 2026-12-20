@@ -1,19 +1,114 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --apple-bg: #F5F5F7;
+    --apple-surface: #FFFFFF;
+    --apple-ink: #1D1D1F;
+    --apple-secondary: #6E6E73;
+    --apple-tertiary: #86868B;
+    --apple-blue: #0071E3;
+    --apple-blue-hover: #0077ED;
+    --apple-green: #248A3D;
+    --apple-red: #D70015;
+    --apple-orange: #C93400;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background-color: #F7F6F2;
-    color: #1C1B18;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    background-color: #F5F5F7;
+    color: #1D1D1F;
   }
 }
 
-/* 3D card flip helpers */
-.perspective-1000 {
-  perspective: 1000px;
+/* Apple elevated card surface */
+.apple-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-/* Print styles for bookmarks and monthly sheets */
+.apple-card-interactive {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Apple frosted glass */
+.apple-glass {
+  background: rgba(245, 245, 247, 0.76);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+.apple-dock-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Apple recessed input */
+.apple-input {
+  background: #F5F5F7;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.apple-input:focus {
+  background: #FFFFFF;
+  border-color: #0071E3;
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+}
+
+/* 3D Flashcard flip */
+.card-scene {
+  perspective: 1400px;
+}
+
+.card-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp print stylesheet */
 @media print {
   body {
     background: #ffffff !important;
@@ -28,7 +123,8 @@
   .print-card {
     break-inside: avoid;
     box-shadow: none !important;
-    border: 1.5px solid #222222 !important;
+    border: 1px solid #d2d2d7 !important;
+    border-radius: 14px !important;
   }
   @page {
     size: A4;

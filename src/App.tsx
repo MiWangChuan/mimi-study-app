@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Home, Layers, Calculator, Languages, BookOpen, Printer } from 'lucide-react';
+import { Home, Layers, Calculator, Languages, BookOpen, BookmarkCheck } from 'lucide-react';
 import { TabId } from './types';
 import { FLASHCARDS } from './data/flashcards';
 import { bumpStats, loadSRS, loadTodayStats } from './lib/storage';
@@ -11,12 +11,12 @@ import { ChineseWorkbenchView } from './components/ChineseWorkbenchView';
 import { BookmarksPrintView } from './components/BookmarksPrintView';
 
 const NAV_ITEMS: { id: TabId; label: string; shortLabel: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'home', label: '今日总览', shortLabel: '总览', icon: Home },
-  { id: 'flashcards', label: '5 分钟闪卡', shortLabel: '闪卡', icon: Layers },
-  { id: 'math', label: '数学排雷', shortLabel: '数学', icon: Calculator },
-  { id: 'english', label: '英语快反', shortLabel: '英语', icon: Languages },
-  { id: 'chinese', label: '语文工作台', shortLabel: '语文', icon: BookOpen },
-  { id: 'bookmarks', label: '防呆书签', shortLabel: '书签', icon: Printer },
+  { id: 'home', label: '概览', shortLabel: '概览', icon: Home },
+  { id: 'flashcards', label: '闪卡', shortLabel: '闪卡', icon: Layers },
+  { id: 'math', label: '数学', shortLabel: '数学', icon: Calculator },
+  { id: 'english', label: '英语', shortLabel: '英语', icon: Languages },
+  { id: 'chinese', label: '语文', shortLabel: '语文', icon: BookOpen },
+  { id: 'bookmarks', label: '书签', shortLabel: '书签', icon: BookmarkCheck },
 ];
 
 export default function App() {
@@ -30,46 +30,52 @@ export default function App() {
   }, [srsMap]);
 
   return (
-    <div className="min-h-screen pb-20 md:pb-10">
-      {/* Top Header (Desktop & Mobile) */}
-      <header className="no-print sticky top-0 z-30 border-b border-[#E5E2DC] bg-[#F7F6F2]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <button onClick={() => setTab('home')} className="flex items-center gap-2.5 text-left">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D93829] text-sm font-black text-white">
+    <div className="min-h-screen bg-[#F5F5F7] pb-28 md:pb-16">
+      {/* macOS / Apple.com style frosted glass header */}
+      <header className="no-print apple-glass sticky top-0 z-30 border-b border-black/[0.06]">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-6">
+          <button
+            onClick={() => setTab('home')}
+            className="flex items-center gap-2.5 text-left transition opacity-95 hover:opacity-100"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-[9px] bg-[#1D1D1F] text-[13px] font-semibold tracking-tight text-white shadow-xs">
               蜜
             </span>
-            <div>
-              <div className="text-sm font-bold leading-tight text-[#1C1B18]">蜜蜜提分工作台</div>
-              <div className="text-[10px] text-[#78716C]">初一上精准巩固 · 轻量化防呆</div>
-            </div>
+            <span className="text-[15px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+              蜜蜜提分工作台
+            </span>
           </button>
 
-          {/* Desktop Nav */}
-          <nav className="hidden items-center gap-1 md:flex">
+          {/* Centered Apple Segmented Pill Navigation (Desktop) */}
+          <nav className="hidden items-center rounded-full bg-black/[0.05] p-1 md:flex">
             {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
               const active = tab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => setTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                  className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                     active
-                      ? 'bg-[#1C1B18] text-white'
-                      : 'text-[#57534E] hover:bg-[#EAE7E1] hover:text-[#1C1B18]'
+                      ? 'bg-white text-[#1D1D1F] shadow-[0_1px_4px_rgba(0,0,0,0.08)]'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
                   {item.label}
                 </button>
               );
             })}
           </nav>
+
+          {/* Right subtle status pill */}
+          <div className="hidden items-center gap-1.5 text-[12px] font-medium text-[#6E6E73] md:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#34C759]" />
+            <span>初一上</span>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-5xl px-4 py-6">
+      <main className="mx-auto max-w-5xl px-5 py-8 sm:px-6 sm:py-10">
         {tab === 'home' && (
           <HomeDashboard
             stats={stats}
@@ -123,9 +129,9 @@ export default function App() {
         {tab === 'bookmarks' && <BookmarksPrintView />}
       </main>
 
-      {/* Mobile / iPad Bottom Tab Bar */}
-      <nav className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E2DC] bg-white/95 backdrop-blur-md md:hidden">
-        <div className="grid grid-cols-6 py-1.5">
+      {/* iOS 18 Floating Frosted Pill Dock (Mobile / iPad) */}
+      <nav className="no-print fixed inset-x-4 bottom-4 z-30 mx-auto max-w-md md:hidden">
+        <div className="apple-dock-glass grid grid-cols-6 rounded-[24px] border border-black/[0.06] px-1.5 py-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -133,11 +139,11 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => setTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold ${
-                  active ? 'text-[#D93829]' : 'text-[#78716C]'
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-[18px] py-1.5 text-[10px] font-medium transition-all ${
+                  active ? 'bg-[#0071E3]/10 text-[#0071E3]' : 'text-[#6E6E73]'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-[18px] w-[18px]" />
                 <span>{item.shortLabel}</span>
               </button>
             );

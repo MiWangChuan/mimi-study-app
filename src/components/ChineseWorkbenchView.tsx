@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle, Eye, Save, PenTool, FileText } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Eye, Save } from 'lucide-react';
 import { CHINESE_SUMMARY_DRILLS, ESSAY_PROMPTS } from '../data/chineseDrills';
 import { loadOutlines, saveOutline } from '../lib/storage';
 
@@ -9,13 +9,10 @@ interface Props {
 
 export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
   const [subTab, setSubTab] = useState<'summary' | 'essay'>('summary');
-
-  // Summary drill state
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [showOld, setShowOld] = useState<Record<string, boolean>>({});
 
-  // Essay outline state
   const [selectedEssay, setSelectedEssay] = useState(ESSAY_PROMPTS[0].id);
   const [outlines, setOutlines] = useState(() => loadOutlines());
   const [showSample, setShowSample] = useState(false);
@@ -51,36 +48,40 @@ export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto max-w-3xl space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#1C1B18]">语文提分工作台（第一优先级）</h1>
-          <p className="text-xs text-[#57534E]">
-            专攻期中丢分最多的两块：现代文/文言概括三要素（-11 分）与作文题眼重构（32.5 → 35+）
+          <p className="text-[13px] font-semibold text-[#D70015]">第一提分优先级</p>
+          <h1 className="mt-0.5 text-[30px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+            语文工作台
+          </h1>
+          <p className="mt-1 text-[14px] text-[#6E6E73]">
+            主攻现代文概括三要素与作文 3 分钟题眼重构。
           </p>
         </div>
-        <div className="flex rounded-xl border border-[#E5E2DC] bg-white p-1">
+
+        <div className="inline-flex self-start rounded-full bg-black/[0.05] p-1">
           <button
             onClick={() => setSubTab('summary')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
-              subTab === 'summary' ? 'bg-[#B42318] text-white' : 'text-[#57534E]'
+            className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition ${
+              subTab === 'summary' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#6E6E73]'
             }`}
           >
-            <FileText className="h-3.5 w-3.5" /> 概括三要素改写
+            概括改写
           </button>
           <button
             onClick={() => setSubTab('essay')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
-              subTab === 'essay' ? 'bg-[#B42318] text-white' : 'text-[#57534E]'
+            className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition ${
+              subTab === 'essay' ? 'bg-white text-[#1D1D1F] shadow-xs' : 'text-[#6E6E73]'
             }`}
           >
-            <PenTool className="h-3.5 w-3.5" /> 作文 3 分钟破题卡
+            作文破题卡
           </button>
         </div>
       </div>
 
       {subTab === 'summary' ? (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {CHINESE_SUMMARY_DRILLS.map((drill, idx) => {
             const val = answers[drill.id] || '';
             const isChecked = !!checked[drill.id];
@@ -91,84 +92,84 @@ export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
             const hitCount = evalResults.filter((r) => r.hit).length;
 
             return (
-              <div key={drill.id} className="rounded-2xl border border-[#E5E2DC] bg-white p-5 sm:p-6">
+              <div key={drill.id} className="apple-card p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-md bg-[#FEF3F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#B42318]">
-                    真题改写 #{idx + 1} · {drill.source}
+                  <span className="text-[12px] font-semibold text-[#86868B]">
+                    真题 0{idx + 1} · {drill.source}
                   </span>
                   {drill.mimiOldAnswer && (
                     <button
                       onClick={() => setShowOld((prev) => ({ ...prev, [drill.id]: !prev[drill.id] }))}
-                      className="inline-flex items-center gap-1 text-xs text-[#78716C] hover:text-[#1C1B18]"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#0071E3] hover:underline"
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      {showOld[drill.id] ? '隐藏旧答案' : '对比当时写的旧答案'}
+                      {showOld[drill.id] ? '收起旧答案' : '对比期中原答'}
                     </button>
                   )}
                 </div>
 
-                <div className="mt-3 rounded-xl bg-[#FAF9F6] p-3.5 text-xs leading-relaxed text-[#44403C]">
-                  <strong>原文语境：</strong>
+                <div className="mt-3.5 rounded-2xl bg-[#F5F5F7] p-4 text-[14px] leading-[1.75] text-[#424245]">
                   {drill.context}
                 </div>
 
                 {showOld[drill.id] && drill.mimiOldAnswer && (
-                  <div className="mt-2 rounded-xl border border-[#FECDCA] bg-[#FEF3F2] px-3.5 py-2 text-xs text-[#991B1B]">
-                    <strong>期中原答：</strong>「{drill.mimiOldAnswer}」
+                  <div className="mt-2.5 rounded-2xl bg-[#FF3B30]/[0.06] px-4 py-2.5 text-[13px] text-[#B42318]">
+                    期中原答：「{drill.mimiOldAnswer}」
                   </div>
                 )}
 
-                <p className="mt-3.5 text-sm font-bold text-[#1C1B18]">{drill.question}</p>
+                <p className="mt-4 text-[15px] font-semibold text-[#1D1D1F]">{drill.question}</p>
 
                 <textarea
                   rows={2}
                   value={val}
                   onChange={(e) => setAnswers((prev) => ({ ...prev, [drill.id]: e.target.value }))}
-                  placeholder="在这里写下你的答案，写完点下方「三要素自动检测」..."
-                  className="mt-2.5 w-full rounded-xl border border-[#D6D3CD] bg-[#FAF9F6] p-3 text-sm outline-none focus:border-[#B42318] focus:bg-white"
+                  placeholder="用自己的话写出精炼答案..."
+                  className="apple-input mt-3 w-full rounded-2xl p-4 text-[14px] leading-relaxed outline-none"
                 />
 
-                <div className="mt-3 flex items-center justify-between">
+                <div className="mt-3.5 flex items-center justify-between">
                   <button
                     onClick={() => handleCheckSummary(drill.id)}
                     disabled={!val.trim()}
-                    className="rounded-xl bg-[#B42318] px-4 py-2 text-xs font-semibold text-white disabled:opacity-40"
+                    className="rounded-full bg-[#0071E3] px-5 py-2 text-[13px] font-medium text-white transition hover:bg-[#0077ED] disabled:opacity-35"
                   >
                     三要素自动检测
                   </button>
                   {isChecked && (
-                    <span className="text-xs font-bold text-[#1C1B18]">
+                    <span className="text-[13px] font-semibold tabular-nums text-[#1D1D1F]">
                       命中要素：{hitCount} / {evalResults.length}
                     </span>
                   )}
                 </div>
 
                 {isChecked && (
-                  <div className="mt-4 space-y-3 border-t border-[#EFECE6] pt-4 text-xs">
+                  <div className="mt-5 space-y-3.5 border-t border-black/[0.05] pt-4 text-[13px]">
                     <div className="flex flex-wrap gap-2">
                       {evalResults.map((r) => (
                         <span
                           key={r.label}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-semibold ${
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium ${
                             r.hit
-                              ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]'
-                              : 'border-[#FECDCA] bg-[#FEF3F2] text-[#B42318]'
+                              ? 'bg-[#34C759]/12 text-[#248A3D]'
+                              : 'bg-[#FF3B30]/10 text-[#D70015]'
                           }`}
                         >
-                          {r.hit ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertCircle className="h-3.5 w-3.5" />}
-                          {r.label}：{r.hit ? '已包含' : `缺失（标答：${r.idealText}）`}
+                          {r.hit ? (
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          ) : (
+                            <AlertCircle className="h-3.5 w-3.5" />
+                          )}
+                          {r.label}：{r.hit ? '已包含' : `缺失（${r.idealText}）`}
                         </span>
                       ))}
                     </div>
 
-                    <div className="rounded-xl bg-[#F0FDF4] p-3 text-[#14532D]">
-                      <strong>参考标答：</strong>
+                    <div className="rounded-2xl bg-[#34C759]/[0.08] px-4 py-3 text-[#1B5E20]">
+                      <span className="font-semibold">参考标答：</span>
                       {drill.standardAnswer}
                     </div>
-                    <p className="text-[#57534E]">
-                      <strong>提分点拨：</strong>
-                      {drill.tip}
-                    </p>
+                    <p className="leading-relaxed text-[#6E6E73]">{drill.tip}</p>
                   </div>
                 )}
               </div>
@@ -176,9 +177,8 @@ export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
           })}
         </div>
       ) : (
-        <div className="space-y-4">
-          {/* Prompt Picker */}
-          <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="space-y-5">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
             {ESSAY_PROMPTS.map((p) => (
               <button
                 key={p.id}
@@ -186,10 +186,10 @@ export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
                   setSelectedEssay(p.id);
                   setShowSample(false);
                 }}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-medium transition ${
                   selectedEssay === p.id
-                    ? 'bg-[#B42318] text-white'
-                    : 'border border-[#E5E2DC] bg-white text-[#57534E] hover:bg-[#FAF9F6]'
+                    ? 'bg-[#1D1D1F] text-white'
+                    : 'bg-white text-[#6E6E73] shadow-xs hover:text-[#1D1D1F]'
                 }`}
               >
                 {p.title}
@@ -197,79 +197,59 @@ export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-[#E5E2DC] bg-white p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="apple-card p-6 sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span className="rounded-md bg-[#FEF3F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#B42318]">
-                  {currentPrompt.material}
-                </span>
-                <h2 className="mt-2 text-lg font-bold text-[#1C1B18]">{currentPrompt.title}</h2>
+                <p className="text-[12px] font-semibold text-[#0071E3]">{currentPrompt.material}</p>
+                <h2 className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-[#1D1D1F]">
+                  {currentPrompt.title}
+                </h2>
               </div>
               <button
                 onClick={() => setShowSample((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E5E2DC] px-3 py-1.5 text-xs font-medium text-[#57534E] hover:bg-[#FAF9F6]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-[12px] font-medium text-[#1D1D1F] transition hover:bg-[#EAEAEF]"
               >
-                <Eye className="h-3.5 w-3.5" /> {showSample ? '收起示范提纲' : '查看高分示范提纲'}
+                <Eye className="h-3.5 w-3.5" />
+                {showSample ? '收起示范' : '查看高分示范提纲'}
               </button>
             </div>
-            <p className="mt-1 text-xs text-[#57534E]">{currentPrompt.focusQuestion}</p>
+            <p className="mt-1.5 text-[13px] text-[#6E6E73]">{currentPrompt.focusQuestion}</p>
 
-            <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-              <div>
-                <label className="text-xs font-bold text-[#1C1B18]">① 参照物（平时/以前是什么状态？）</label>
-                <textarea
-                  rows={3}
-                  value={currentOutline.baseline}
-                  onChange={(e) => updateField('baseline', e.target.value)}
-                  placeholder="一句话写清楚原本的胆怯/忽略/习惯..."
-                  className="mt-1.5 w-full rounded-xl border border-[#D6D3CD] bg-[#FAF9F6] p-3 text-xs leading-relaxed outline-none focus:border-[#B42318] focus:bg-white"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-bold text-[#1C1B18]">② 落差与转折（这次发生了什么不同？）</label>
-                <textarea
-                  rows={3}
-                  value={currentOutline.contrast}
-                  onChange={(e) => updateField('contrast', e.target.value)}
-                  placeholder="写清触发事件、紧张犹豫到决定迈步的转折..."
-                  className="mt-1.5 w-full rounded-xl border border-[#D6D3CD] bg-[#FAF9F6] p-3 text-xs leading-relaxed outline-none focus:border-[#B42318] focus:bg-white"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-bold text-[#1C1B18]">③ 细节特写（5 秒钟动作 / 感官镜头）</label>
-                <textarea
-                  rows={3}
-                  value={currentOutline.detail}
-                  onChange={(e) => updateField('detail', e.target.value)}
-                  placeholder="把你最擅长的动作/心理细节放这里..."
-                  className="mt-1.5 w-full rounded-xl border border-[#D6D3CD] bg-[#FAF9F6] p-3 text-xs leading-relaxed outline-none focus:border-[#B42318] focus:bg-white"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-bold text-[#1C1B18]">④ 点题升华（紧扣新题眼收束）</label>
-                <textarea
-                  rows={3}
-                  value={currentOutline.insight}
-                  onChange={(e) => updateField('insight', e.target.value)}
-                  placeholder="扣回题目关键词（如“别样”“长大”“我可以”）..."
-                  className="mt-1.5 w-full rounded-xl border border-[#D6D3CD] bg-[#FAF9F6] p-3 text-xs leading-relaxed outline-none focus:border-[#B42318] focus:bg-white"
-                />
-              </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {[
+                { key: 'baseline' as const, title: '01 参照物', placeholder: '平时或以前是什么状态？' },
+                { key: 'contrast' as const, title: '02 落差与转折', placeholder: '这次发生了什么不同的触发瞬间？' },
+                { key: 'detail' as const, title: '03 细节特写', placeholder: '放进一个 5 秒钟的动作或心理特写...' },
+                { key: 'insight' as const, title: '04 点题升华', placeholder: '紧扣新题眼收束全文...' },
+              ].map((field) => (
+                <div key={field.key}>
+                  <label className="text-[13px] font-semibold text-[#1D1D1F]">{field.title}</label>
+                  <textarea
+                    rows={3}
+                    value={currentOutline[field.key]}
+                    onChange={(e) => updateField(field.key, e.target.value)}
+                    placeholder={field.placeholder}
+                    className="apple-input mt-2 w-full rounded-2xl p-3.5 text-[13px] leading-relaxed outline-none"
+                  />
+                </div>
+              ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-5 flex items-center gap-3">
               <button
                 onClick={handleSaveOutline}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C1B18] px-4 py-2 text-xs font-semibold text-white hover:bg-[#292524]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-5 py-2.5 text-[13px] font-medium text-white transition hover:bg-[#0077ED]"
               >
-                <Save className="h-3.5 w-3.5" /> 保存我的提纲
+                <Save className="h-3.5 w-3.5" /> 保存提纲
               </button>
-              {savedToast && <span className="text-xs font-semibold text-[#2E7D5B]">已保存到本地！</span>}
+              {savedToast && (
+                <span className="text-[13px] font-medium text-[#248A3D]">已保存到本地</span>
+              )}
             </div>
 
             {showSample && (
-              <div className="mt-5 space-y-2 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-xs leading-relaxed text-[#14532D]">
-                <div className="font-bold">一类卷重构示范（参考思路，不死背）：</div>
+              <div className="mt-6 space-y-2.5 rounded-2xl bg-[#F5F5F7] p-5 text-[13px] leading-relaxed text-[#424245]">
+                <div className="font-semibold text-[#1D1D1F]">一类卷重构思路示范</div>
                 <p>{currentPrompt.sampleOutline.baseline}</p>
                 <p>{currentPrompt.sampleOutline.contrast}</p>
                 <p>{currentPrompt.sampleOutline.detail}</p>
