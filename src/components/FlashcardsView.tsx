@@ -59,11 +59,18 @@ export const FlashcardsView: React.FC<Props> = ({ srsMap, onUpdateSRS, onCardRev
     <div className="mx-auto max-w-2xl space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[13px] font-semibold text-[#FF9500]">间隔重复记忆</p>
-          <h1 className="mt-0.5 text-[30px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
-            5 分钟闪卡
-          </h1>
+        <div className="flex items-center gap-3.5">
+          <img
+            src="./mascots/buddy-flashcard.webp"
+            alt="闪卡伙伴"
+            className="h-14 w-14 shrink-0 rounded-2xl bg-white object-cover p-0.5 shadow-xs"
+          />
+          <div>
+            <p className="text-[13px] font-semibold text-[#FF9500]">间隔重复记忆</p>
+            <h1 className="mt-0.5 text-[28px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+              5 分钟闪卡
+            </h1>
+          </div>
         </div>
         <div className="flex items-center gap-2.5">
           <div className="inline-flex rounded-full bg-black/[0.05] p-1">

@@ -108,6 +108,24 @@
   scrollbar-width: none;
 }
 
+/* Gentle Pixar-style floating pill tag animation */
+@keyframes floatPill {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatPill 3.8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatPill 4.4s ease-in-out 1.1s infinite;
+}
+
 /* Crisp print stylesheet */
 @media print {
   body {

@@ -60,14 +60,21 @@ export const MathDrillView: React.FC<Props> = ({ onSolved }) => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[13px] font-semibold text-[#0071E3]">动态同构变式</p>
-          <h1 className="mt-0.5 text-[30px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
-            数学保底排雷
-          </h1>
-          <p className="mt-1 text-[14px] text-[#6E6E73]">
-            专攻跨行抄漏系数、移项丢负号、度分秒 60 进位与第六章设元导角规范。
-          </p>
+        <div className="flex items-center gap-3.5">
+          <img
+            src="./mascots/buddy-math.webp"
+            alt="数学伙伴"
+            className="h-14 w-14 shrink-0 rounded-2xl bg-white object-cover p-0.5 shadow-xs"
+          />
+          <div>
+            <p className="text-[13px] font-semibold text-[#0071E3]">动态同构变式</p>
+            <h1 className="mt-0.5 text-[28px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+              数学保底排雷
+            </h1>
+            <p className="mt-0.5 text-[13.5px] text-[#6E6E73]">
+              提交前先用笔尖核对正负号和系数，保底分一分不丢。
+            </p>
+          </div>
         </div>
 
         <div className="inline-flex self-start rounded-full bg-black/[0.05] p-1">

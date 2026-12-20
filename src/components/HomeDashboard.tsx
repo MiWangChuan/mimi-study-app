@@ -1,9 +1,6 @@
 import React from 'react';
 import {
-  Layers,
-  Calculator,
   Languages,
-  BookOpen,
   BookmarkCheck,
   ChevronRight,
 } from 'lucide-react';
@@ -27,163 +24,183 @@ const SUBJECTS = [
 ];
 
 export const HomeDashboard: React.FC<Props> = ({ stats, dueCount, totalCards, onNavigate }) => {
-  // Daily lightweight goal: 10 actions (e.g., 5 flashcards + 5 drills)
   const totalActions = stats.flashcardsReviewed + stats.mathSolved + stats.englishSolved + stats.chineseCompleted;
   const dailyGoal = 10;
   const pct = Math.min(100, Math.round((totalActions / dailyGoal) * 100));
-  const r = 34;
+  const r = 30;
   const circumference = 2 * Math.PI * r;
   const dashOffset = circumference * (1 - pct / 100);
 
   return (
     <div className="space-y-8">
-      {/* Apple Large Title Hero + Activity Ring */}
-      <section className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[13px] font-semibold tracking-wide text-[#0071E3]">
-            初一上 · 精准巩固
-          </p>
-          <h1 className="mt-1 text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#1D1D1F] sm:text-[40px]">
-            今日专注
-          </h1>
-          <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-[#6E6E73]">
-            每天 5–10 分钟，只修补卷面上真实出现过的失分点，把“会做却丢的分”稳稳拿回来。
-          </p>
-        </div>
+      {/* Apple Hero Card with Pixar 3D Mascot & Floating Pills */}
+      <section className="apple-card overflow-hidden p-6 sm:p-8">
+        <div className="grid items-center gap-6 md:grid-cols-12">
+          {/* Left: Typography + Focus Ring */}
+          <div className="space-y-5 md:col-span-7">
+            <div>
+              <p className="text-[13px] font-semibold tracking-wide text-[#0071E3]">
+                初一上 · 专属提分伙伴
+              </p>
+              <h1 className="mt-1.5 text-[32px] font-bold leading-[1.12] tracking-[-0.025em] text-[#1D1D1F] sm:text-[38px]">
+                嗨，蜜蜜，今天轻松进步一点点
+              </h1>
+              <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-[#6E6E73]">
+                不用刷题海，每天只要 5–10 分钟，把卷面上那些“明明会做却丢掉的分”稳稳拿回来。
+              </p>
+            </div>
 
-        {/* Apple Fitness-style Focus Ring Card */}
-        <div className="apple-card flex items-center gap-5 px-5 py-4 sm:min-w-[280px]">
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
-            <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
-              <circle
-                cx="40"
-                cy="40"
-                r={r}
-                fill="none"
-                stroke="#F2F2F7"
-                strokeWidth="7"
-              />
-              <circle
-                cx="40"
-                cy="40"
-                r={r}
-                fill="none"
-                stroke={pct >= 100 ? '#34C759' : '#0071E3'}
-                strokeWidth="7"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashOffset}
-                className="transition-all duration-700 ease-out"
-              />
-            </svg>
-            <span className="absolute text-[15px] font-bold tabular-nums text-[#1D1D1F]">
-              {pct}%
-            </span>
+            {/* Inline Apple Focus Ring Pill */}
+            <div className="inline-flex items-center gap-4 rounded-2xl bg-[#F5F5F7] px-4 py-3">
+              <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
+                <svg className="h-16 w-16 -rotate-90" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r={r} fill="none" stroke="#E5E5EA" strokeWidth="6" />
+                  <circle
+                    cx="36"
+                    cy="36"
+                    r={r}
+                    fill="none"
+                    stroke={pct >= 100 ? '#34C759' : '#0071E3'}
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={dashOffset}
+                    className="transition-all duration-700 ease-out"
+                  />
+                </svg>
+                <span className="absolute text-[13px] font-bold tabular-nums text-[#1D1D1F]">
+                  {pct}%
+                </span>
+              </div>
+              <div>
+                <div className="text-[12px] font-semibold text-[#6E6E73]">今日轻量目标</div>
+                <div className="mt-0.5 text-[20px] font-bold leading-none tabular-nums text-[#1D1D1F]">
+                  {totalActions}
+                  <span className="ml-1 text-[13px] font-normal text-[#86868B]">/ {dailyGoal} 项</span>
+                </div>
+                <div className="mt-1 flex items-center gap-2 text-[11px] text-[#6E6E73] tabular-nums">
+                  <span>闪卡 {stats.flashcardsReviewed}</span>
+                  <span>·</span>
+                  <span>微练 {stats.mathSolved + stats.englishSolved}</span>
+                  <span>·</span>
+                  <span>语文 {stats.chineseCompleted}</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="space-y-1">
-            <div className="text-[13px] font-semibold text-[#1D1D1F]">今日轻量目标</div>
-            <div className="text-[22px] font-bold leading-none tabular-nums text-[#1D1D1F]">
-              {totalActions}
-              <span className="ml-1 text-[13px] font-normal text-[#86868B]">/ {dailyGoal} 项</span>
-            </div>
-            <div className="flex items-center gap-2.5 pt-0.5 text-[11px] text-[#6E6E73] tabular-nums">
-              <span>闪卡 {stats.flashcardsReviewed}</span>
-              <span>·</span>
-              <span>微练 {stats.mathSolved + stats.englishSolved}</span>
-              <span>·</span>
-              <span>语文 {stats.chineseCompleted}</span>
-            </div>
+
+          {/* Right: 3D Pixar Character + Floating Tag Pills */}
+          <div className="relative mx-auto flex w-full max-w-[260px] items-center justify-center md:col-span-5 md:max-w-[290px]">
+            <img
+              src="./mascots/hero-mimi.webp"
+              alt="蜜蜜学习伙伴"
+              className="w-full select-none object-contain mix-blend-multiply"
+            />
+            <span className="animate-float-slow pointer-events-none absolute top-3 -left-2 rounded-full border border-[#FF9500]/30 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#1D1D1F] shadow-[0_4px_14px_rgba(0,0,0,0.06)]">
+              每日 5 分钟
+            </span>
+            <span className="animate-float-delayed pointer-events-none absolute top-12 -right-2 rounded-full border border-[#0071E3]/25 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#1D1D1F] shadow-[0_4px_14px_rgba(0,0,0,0.06)]">
+              稳拿保底分
+            </span>
+            <span className="animate-float-slow pointer-events-none absolute bottom-4 -left-1 rounded-full border border-[#34C759]/30 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#1D1D1F] shadow-[0_4px_14px_rgba(0,0,0,0.06)]">
+              不刷题海
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Apple Bento Grid */}
+      {/* Apple Bento Grid with 3D Subject Buddies */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {/* Featured Card 1: Flashcards */}
         <button
           onClick={() => onNavigate('flashcards')}
-          className="apple-card-interactive group flex flex-col justify-between p-6 text-left lg:col-span-3"
+          className="apple-card-interactive group relative flex min-h-[210px] flex-col justify-between overflow-hidden p-6 text-left lg:col-span-3"
         >
-          <div className="flex items-start justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#FF9500]/12 text-[#FF9500]">
-              <Layers className="h-5 w-5" />
-            </span>
-            <span className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[12px] font-medium tabular-nums text-[#6E6E73]">
+          <div className="relative z-10 max-w-[62%]">
+            <span className="inline-block rounded-full bg-[#FF9500]/12 px-3 py-1 text-[11px] font-semibold text-[#C93400] tabular-nums">
               待复习 {dueCount} / {totalCards}
             </span>
-          </div>
-          <div className="mt-6">
-            <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+            <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
               5 分钟易混闪卡
             </h2>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#6E6E73]">
-              典范 7-4 短语、易吞字母拼写、《狼》《诫子书》实词与汉文帝/孝文帝对比。
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6E6E73]">
+              典范 7-4 短语、易吞字母拼写、《狼》《诫子书》实词与汉文帝/孝文帝。
             </p>
           </div>
-          <div className="mt-5 inline-flex items-center text-[13px] font-semibold text-[#0071E3]">
+          <div className="relative z-10 mt-5 inline-flex items-center text-[13px] font-semibold text-[#0071E3]">
             开始复习
             <ChevronRight className="ml-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
+          <img
+            src="./mascots/buddy-flashcard.webp"
+            alt="闪卡伙伴"
+            className="pointer-events-none absolute -right-2 -bottom-2 h-36 w-36 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 sm:h-40 sm:w-40"
+          />
         </button>
 
         {/* Featured Card 2: Chinese Workbench */}
         <button
           onClick={() => onNavigate('chinese')}
-          className="apple-card-interactive group flex flex-col justify-between p-6 text-left lg:col-span-3"
+          className="apple-card-interactive group relative flex min-h-[210px] flex-col justify-between overflow-hidden p-6 text-left lg:col-span-3"
         >
-          <div className="flex items-start justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#FF3B30]/10 text-[#FF3B30]">
-              <BookOpen className="h-5 w-5" />
-            </span>
-            <span className="rounded-full bg-[#FF3B30]/10 px-3 py-1 text-[12px] font-semibold text-[#D70015]">
+          <div className="relative z-10 max-w-[62%]">
+            <span className="inline-block rounded-full bg-[#FF3B30]/10 px-3 py-1 text-[11px] font-semibold text-[#D70015]">
               第一优先级
             </span>
-          </div>
-          <div className="mt-6">
-            <h2 className="text-[20px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
-              语文概括改写 & 作文破题
+            <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+              语文概括 & 作文破题
             </h2>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#6E6E73]">
-              期中《偷读记》三要素自动核验，搭配 3 分钟“一材多用”作文提纲重构。
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6E6E73]">
+              期中《偷读记》三要素自动检测，搭配 3 分钟“一材多用”作文提纲重构。
             </p>
           </div>
-          <div className="mt-5 inline-flex items-center text-[13px] font-semibold text-[#0071E3]">
+          <div className="relative z-10 mt-5 inline-flex items-center text-[13px] font-semibold text-[#0071E3]">
             进入工作台
             <ChevronRight className="ml-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
+          <img
+            src="./mascots/buddy-chinese.webp"
+            alt="语文伙伴"
+            className="pointer-events-none absolute -right-2 -bottom-2 h-36 w-36 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 sm:h-40 sm:w-40"
+          />
         </button>
 
-        {/* Card 3: Math */}
+        {/* Card 3: Math with 3D Math Buddy */}
         <button
           onClick={() => onNavigate('math')}
-          className="apple-card-interactive group flex flex-col justify-between p-6 text-left lg:col-span-2"
+          className="apple-card-interactive group relative flex min-h-[188px] flex-col justify-between overflow-hidden p-6 text-left lg:col-span-2"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#0071E3]/10 text-[#0071E3]">
-            <Calculator className="h-5 w-5" />
-          </span>
-          <div className="mt-5">
-            <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
+          <div className="relative z-10 max-w-[66%]">
+            <span className="inline-block rounded-full bg-[#0071E3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0071E3]">
+              动态出题
+            </span>
+            <h2 className="mt-2.5 text-[17px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
               数学排雷 & 导角
             </h2>
             <p className="mt-1 text-[13px] leading-relaxed text-[#6E6E73]">
-              动态生成系数、负号、度分秒变式，附第六章几何规范推导。
+              系数、负号、度分秒变式与第六章几何规范。
             </p>
           </div>
-          <div className="mt-4 inline-flex items-center text-[13px] font-semibold text-[#0071E3]">
+          <div className="relative z-10 mt-4 inline-flex items-center text-[13px] font-semibold text-[#0071E3]">
             去排雷
             <ChevronRight className="ml-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
+          <img
+            src="./mascots/buddy-math.webp"
+            alt="数学伙伴"
+            className="pointer-events-none absolute -right-3 -bottom-2 h-32 w-32 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+          />
         </button>
 
         {/* Card 4: English */}
         <button
           onClick={() => onNavigate('english')}
-          className="apple-card-interactive group flex flex-col justify-between p-6 text-left lg:col-span-2"
+          className="apple-card-interactive group flex min-h-[188px] flex-col justify-between p-6 text-left lg:col-span-2"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#30B0C7]/12 text-[#007E94]">
             <Languages className="h-5 w-5" />
           </span>
-          <div className="mt-5">
+          <div className="mt-4">
             <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
               英语输出快反
             </h2>
@@ -200,12 +217,12 @@ export const HomeDashboard: React.FC<Props> = ({ stats, dueCount, totalCards, on
         {/* Card 5: Bookmarks */}
         <button
           onClick={() => onNavigate('bookmarks')}
-          className="apple-card-interactive group flex flex-col justify-between p-6 text-left sm:col-span-2 lg:col-span-2"
+          className="apple-card-interactive group flex min-h-[188px] flex-col justify-between p-6 text-left sm:col-span-2 lg:col-span-2"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#1D1D1F]/8 text-[#1D1D1F]">
             <BookmarkCheck className="h-5 w-5" />
           </span>
-          <div className="mt-5">
+          <div className="mt-4">
             <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
               考场防呆书签
             </h2>

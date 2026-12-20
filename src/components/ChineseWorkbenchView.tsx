@@ -50,14 +50,21 @@ export const ChineseWorkbenchView: React.FC<Props> = ({ onCompleted }) => {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[13px] font-semibold text-[#D70015]">第一提分优先级</p>
-          <h1 className="mt-0.5 text-[30px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
-            语文工作台
-          </h1>
-          <p className="mt-1 text-[14px] text-[#6E6E73]">
-            主攻现代文概括三要素与作文 3 分钟题眼重构。
-          </p>
+        <div className="flex items-center gap-3.5">
+          <img
+            src="./mascots/buddy-chinese.webp"
+            alt="语文伙伴"
+            className="h-14 w-14 shrink-0 rounded-2xl bg-white object-cover p-0.5 shadow-xs"
+          />
+          <div>
+            <p className="text-[13px] font-semibold text-[#D70015]">第一提分优先级</p>
+            <h1 className="mt-0.5 text-[28px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+              语文工作台
+            </h1>
+            <p className="mt-0.5 text-[13.5px] text-[#6E6E73]">
+              主语 + 核心动词 + 结果，一个都别漏哦。
+            </p>
+          </div>
         </div>
 
         <div className="inline-flex self-start rounded-full bg-black/[0.05] p-1">
