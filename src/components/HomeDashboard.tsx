@@ -92,7 +92,7 @@ export const HomeDashboard: React.FC<Props> = ({ stats, dueCount, totalCards, on
           {/* Right: 3D Pixar Character + Floating Tag Pills */}
           <div className="relative mx-auto flex w-full max-w-[260px] items-center justify-center md:col-span-5 md:max-w-[290px]">
             <img
-              src="./mascots/hero-mimi.webp"
+              src="./mascots/hero-mimi.webp?v=2"
               alt="蜜蜜学习伙伴"
               className="w-full select-none object-contain mix-blend-multiply"
             />
@@ -132,7 +132,7 @@ export const HomeDashboard: React.FC<Props> = ({ stats, dueCount, totalCards, on
             <ChevronRight className="ml-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
           <img
-            src="./mascots/buddy-flashcard.webp"
+            src="./mascots/buddy-flashcard.webp?v=2"
             alt="闪卡伙伴"
             className="pointer-events-none absolute -right-2 -bottom-2 h-36 w-36 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 sm:h-40 sm:w-40"
           />
@@ -159,7 +159,7 @@ export const HomeDashboard: React.FC<Props> = ({ stats, dueCount, totalCards, on
             <ChevronRight className="ml-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
           <img
-            src="./mascots/buddy-chinese.webp"
+            src="./mascots/buddy-chinese.webp?v=2"
             alt="语文伙伴"
             className="pointer-events-none absolute -right-2 -bottom-2 h-36 w-36 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105 sm:h-40 sm:w-40"
           />
@@ -186,7 +186,7 @@ export const HomeDashboard: React.FC<Props> = ({ stats, dueCount, totalCards, on
             <ChevronRight className="ml-0.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
           <img
-            src="./mascots/buddy-math.webp"
+            src="./mascots/buddy-math.webp?v=2"
             alt="数学伙伴"
             className="pointer-events-none absolute -right-3 -bottom-2 h-32 w-32 object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
           />
