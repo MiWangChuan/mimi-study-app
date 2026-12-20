@@ -61,7 +61,7 @@ export const FlashcardsView: React.FC<Props> = ({ srsMap, onUpdateSRS, onCardRev
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-3.5">
           <img
-            src="./mascots/buddy-flashcard.webp?v=2"
+            src="./mascots/buddy-flashcard.webp?v=3"
             alt="闪卡伙伴"
             className="h-14 w-14 shrink-0 rounded-2xl bg-white object-cover p-0.5 shadow-xs"
           />

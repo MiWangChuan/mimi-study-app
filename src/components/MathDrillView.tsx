@@ -62,7 +62,7 @@ export const MathDrillView: React.FC<Props> = ({ onSolved }) => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-3.5">
           <img
-            src="./mascots/buddy-math.webp?v=2"
+            src="./mascots/buddy-math.webp?v=3"
             alt="数学伙伴"
             className="h-14 w-14 shrink-0 rounded-2xl bg-white object-cover p-0.5 shadow-xs"
           />
